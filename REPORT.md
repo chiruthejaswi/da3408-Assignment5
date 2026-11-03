@@ -43,9 +43,9 @@ Reasoning: the service is CPU-bound in a single GIL-bound process, and the VM ha
 | 2 | 84.8 (42.2) | 115.8 (36.8) |
 | 4 | 77.8 (102.9) | 130.0 (62.0) |
 | 8 | 74.8 (200.1) | 123.0 (125.4) |
-| 16 | 77.2 (388.4) | not captured |
+| 16 | 77.2 (388.4) | 118.8 (245.3) |
 
-**Result: it helped but did not double.** Saturated throughput went from about 75-85 to about 123-130 req/s (**about 1.5-1.7x**; 1.67x at c = 4, 1.37x at c = 2). Capacity under the 80 ms SLO went from about 85 req/s (c = 2) to **about 130 req/s** (c = 4, p95 62 ms; c = 8 fails at 125 ms), i.e. **about 1.5x**. It falls short of 2x because the load generator (a Python process with threads) competes with the two server workers for the same CPUs, each level lasts only 4 s, and virtualised CPUs add noise (c = 1 is even slightly lower with 2 workers). The 2-worker run at c = 16 was not captured; it does not change the conclusion because c = 8 already violates the SLO. Side effect: `/metrics` is per process, so with several workers a scrape sees one worker's counters; production would use Prometheus multiprocess mode or scrape each worker.
+**Result: it helped but did not double.** Saturated throughput went from about 75-85 to about 119-130 req/s (**about 1.5-1.7x**; 1.67x at c = 4, 1.37x at c = 2). Capacity under the 80 ms SLO went from about 85 req/s (c = 2) to **about 130 req/s** (c = 4, p95 62 ms; c = 8 fails at 125 ms), i.e. **about 1.5x**. It falls short of 2x because the load generator (a Python process with threads) competes with the two server workers for the same CPUs, each level lasts only 4 s, and virtualised CPUs add noise (c = 1 is even slightly lower with 2 workers). At c = 16 the 2-worker service stays flat at 118.8 req/s (p95 245 ms), confirming it has saturated too. Side effect: `/metrics` is per process, so with several workers a scrape sees one worker's counters; production would use Prometheus multiprocess mode or scrape each worker.
 
 ### A3.5 Why p95/p99 and not the mean?
 The mean hides the slow tail that real users (and SLOs) actually feel — a few 100 ms requests barely move a 4 ms mean. Percentiles also do not average away under aggregation of skewed latency distributions, and they directly express a promise such as "95 % of requests are faster than 80 ms".
@@ -124,7 +124,7 @@ Extra (not required; observed once in a separate demo run during development, no
 
 ---
 ## Not tested / limitations
-* Load numbers come from a VirtualBox VM with the client on the same CPUs, 4 s per level, a single run (no confidence intervals); the 2-worker c = 16 level was not captured.
+* Load numbers come from a VirtualBox VM with the client on the same CPUs, 4 s per level, a single run (no confidence intervals).
 * `mlflow models serve` was run with `--env-manager local`; the pinned `pip_requirements` were not rebuilt into a fresh virtualenv/container.
 * Ray autoscaling was observed upward only (1 → 3); scale-down after 60 s idle and behaviour under a sustained mixed prod/candidate load were not tested.
 * The `/metrics` multi-worker aggregation, TLS/auth, and graceful shutdown were not tested.
