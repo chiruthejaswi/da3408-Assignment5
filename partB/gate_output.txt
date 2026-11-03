@@ -1,0 +1,16 @@
+thresholds : defaults
+            prod  candidate
+mae       11.955      6.105
+mae_rush  19.680      8.580
+mae_rain  11.623      6.285
+p95_ms     6.154      5.320
+criteria   : {"overall_gain": true, "latency": true, "slice_rush": true, "slice_rain": true}
+PROMOTE    : True
+thresholds : {'min_rel_gain': 0.6}
+            prod  candidate
+mae       11.955      6.105
+mae_rush  19.680      8.580
+mae_rain  11.623      6.285
+p95_ms     5.821      7.264
+criteria   : {"overall_gain": false, "latency": true, "slice_rush": true, "slice_rain": true}
+PROMOTE    : False

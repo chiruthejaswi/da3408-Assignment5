@@ -1,0 +1,17 @@
+Ray cluster resources: 2.0 CPU
+CPU left after deploying everything at min scale: 0.85  (prod 2x0.3 + cand 1x0.3 + router 0.25 = 1.15 reserved)
+[PASS] app fits on 2 CPUs
+       available CPU = 0.85 of 2.0; worst case (cand at 3 replicas) = 1.75 reserved
+[PASS] (a) candidate share within 0.2 +/- 4 pp
+       195/1000 customers on v2 = 0.195  (offline hash expectation: 0.195)
+[PASS] (b) 200 customers get the same arm on a second call
+       200/200 identical; arms in sample: v2=35, v1=165
+[PASS] (c) same arms after tearing down and redeploying the identical app
+       1000/1000 customers unchanged after serve.delete + serve.run
+[PASS] (d) weight 0.2 -> 0.5: nobody moves from candidate back to prod
+       candidate->prod moves: 0; prod->candidate moves: 309; new share = 0.504
+[PASS] (e) X-Beta: 1 forces the candidate for 50 requests (and only with the header)
+       without header: 50/50 on v1; with header: 50/50 on v2
+       sticky assignment unaffected by the override (same 50 customers back on v1 without the header)
+
+ALL CHECKS PASSED

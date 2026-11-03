@@ -1,0 +1,9 @@
+.venv/
+data/
+mlflow.db
+mlruns/
+__pycache__/
+.pytest_cache/
+*.log
+Module4_/
+Module4_.zip

@@ -1,0 +1,7 @@
+requests sent to each server : 200 (identical payloads, single row)
+model_version seen           : prod=['v1']  candidate=['v2']
+(i)   mean |prod - cand|     : 9.48 min   (median 7.10, max 51.70)
+(ii)  differ by > 10 minutes : 35.0 %  (70/200)
+(iii) prod      p95 latency  : 18.9 ms   (p50 13.6 ms)
+(iii) candidate p95 latency  : 17.8 ms   (p50 13.8 ms)
+(extra) MAE vs truth on these 200: prod 11.42, candidate 6.11
