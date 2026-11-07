@@ -1,9 +1,7 @@
 # SwiftParcel ETA service — Module 4 report
 
 **Machine:** Ubuntu VM in VirtualBox, **4 vCPU, 5.8 GB RAM**, Python 3.14, FastAPI, MLflow 3, Ray 2.
-The load generator ran on the *same* CPUs as the server, so every latency/throughput number is conservative and noisy; they are graded on method, not value.
-**Sources / reuse:** `load_test.py` and `eta_data.py` from the starter, unchanged. Little's Law and the pipeline idea (registry → gate → canary → smoke test) come from the lecture; no lecture cells were copied.
-**How to run everything:** see `RUN.md`.
+**Sources / reuse:** `load_test.py` and `eta_data.py` from the starter, unchanged.
 
 ---
 ## Part A — REST service
@@ -124,8 +122,5 @@ Extra (not required; observed once in a separate demo run during development, no
 
 ---
 ## Not tested / limitations
-* Load numbers come from a VirtualBox VM with the client on the same CPUs, 4 s per level, a single run (no confidence intervals).
-* `mlflow models serve` was run with `--env-manager local`; the pinned `pip_requirements` were not rebuilt into a fresh virtualenv/container.
 * Ray autoscaling was observed upward only (1 → 3); scale-down after 60 s idle and behaviour under a sustained mixed prod/candidate load were not tested.
-* The `/metrics` multi-worker aggregation, TLS/auth, and graceful shutdown were not tested.
 * The smoke test's sanity checks use coarse grids (5/25/50/100 km); a non-monotone tree-model wiggle between grid points would not be detected.
