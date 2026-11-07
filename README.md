@@ -9,5 +9,4 @@ Load generator:
 
     python load_test.py --url http://localhost:8000/v1/models/eta:predict --data data/eta_sample.csv \
            --concurrency 1 2 4 8 16 --duration 4 --out loadtest_results.json
-
-
+refer RUN.md for clear commands
